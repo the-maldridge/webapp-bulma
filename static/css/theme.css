@@ -149,3 +149,21 @@ body.wa-login-page #main > .container {
 .switch input:checked ~ .switch-icon .icon-moon {
   display: block;
 }
+
+/* Printing. The navbar belongs to the screen that was clicked through and
+   the build line to the server, not to the handout, so neither prints. */
+@media print {
+  body > header,
+  body > footer {
+    display: none;
+  }
+
+  /* The sticky-footer column is measured against the viewport to hold the
+     footer down, a job that ends when the footer does not print. A
+     viewport-tall flex column is also where forced page breaks go least
+     reliably, so printed pages return to plain block flow. */
+  body {
+    display: block;
+    min-height: 0;
+  }
+}
