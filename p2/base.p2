@@ -40,9 +40,9 @@
     </main>
 
     {% block footer %}
-    <footer class="footer">
+    <footer class="footer wa-footer">
       <div class="container">
-        <p class="is-size-7 has-text-grey">build {{ buildVersion|default:"dev" }}</p>
+        <p class="is-size-7 has-text-grey has-text-centered">build {{ buildVersion|default:"dev" }}</p>
       </div>
     </footer>
     {% endblock %}

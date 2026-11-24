@@ -56,6 +56,15 @@ body.wa-login-page #main > .container {
   color: var(--bulma-navbar-item-color);
 }
 
+/* The build footer. Bulma's footer padding is sized for a footer carrying
+   actual content; this one carries a single muted line of version text, so
+   it takes the band its content can fill instead of a head of whitespace
+   above and below. The padding is a custom property the bundle reads, so
+   the override stays inside Bulma's vocabulary. */
+.wa-footer {
+  --bulma-footer-padding: 0.75rem 1.5rem;
+}
+
 /* Light/dark switch. Bulma 1.0.4 ships no .switch component, so the control
    the navbar renders is hand-rolled here from Bulma's own tokens, and it is
    what the theme toggle in fragments/nav.p2 and theme.js drives. The checkbox
