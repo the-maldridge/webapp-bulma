@@ -166,6 +166,11 @@ fail in ways that look unrelated:
   `js/theme.js`; `fragments/nav.p2` renders `id="wa-theme-toggle"`. The navbar follows
   the scheme (plain `navbar`, not `is-dark`); the scheme itself is Bulma's, driven by
   `data-theme` on `<html>`, which the vendored bundle already supports.
+- **Current-page nav items do not use `is-active`.** In Bulma 1.x that class is the
+  selected-item treatment — a solid link-colored block — and it doubles as "dropdown
+  open" on hoverable items. `fragments/nav.p2` marks the current item with
+  `has-text-weight-bold` plus `aria-current="page"` instead; keep `is-active` reserved
+  for the mobile menu toggle in `navbar.js`.
 - **`theme.css` must keep these exact fragments** (each is a fix the bundle does not
   provide; the test message explains each): `min-height: 100vh`, `flex: 1 0 auto`,
   `body.wa-login-page #main > .container`, `flex-grow: 0`, and

@@ -16,13 +16,16 @@
 
   The active item comes from pageBase, which the framework derives from the
   request path, so a page cannot highlight the wrong thing by forgetting to say
-  where it is.
+  where it is. It is marked with aria-current and bold text rather than Bulma's
+  is-active: that class is the selected-item treatment, which paints the item
+  in the solid link color, and it also means "dropdown open" elsewhere in the
+  navbar, so borrowing it for current page would mean two meanings per class.
 {% endcomment %}
 <div class="navbar-start">
   {% for item in navElements %}
   {% if item.Children %}
   <div class="navbar-item has-dropdown is-hoverable">
-    <span class="navbar-link{% if item.Base == pageBase %} is-active{% endif %}">{{ item.Label }}</span>
+    <span class="navbar-link{% if item.Base == pageBase %} has-text-weight-bold{% endif %}">{{ item.Label }}</span>
     <div class="navbar-dropdown">
       {% for child in item.Children %}
       <a class="navbar-item" href="{{ child.Href }}">{{ child.Label }}</a>
@@ -30,7 +33,7 @@
     </div>
   </div>
   {% else %}
-  <a class="navbar-item{% if item.Base == pageBase %} is-active{% endif %}"
+  <a class="navbar-item{% if item.Base == pageBase %} has-text-weight-bold{% endif %}"
      href="{{ item.Href }}"{% if item.Base == pageBase %} aria-current="page"{% endif %}>
     {%- if item.Icon %}<span class="icon is-small" aria-hidden="true">{{ item.Icon }}</span> {% endif -%}
     {{ item.Label }}
