@@ -28,6 +28,9 @@
 
 	function setOpen(open) {
 		menu.classList.toggle("is-active", open);
+		// The bundle turns a burger carrying is-active into a cross, so the
+		// control itself shows whether the menu it owns is open.
+		burger.classList.toggle("is-active", open);
 		burger.setAttribute("aria-expanded", String(open));
 	}
 
