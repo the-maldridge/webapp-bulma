@@ -13,23 +13,21 @@
     {% block header %}
     <header>
       <nav class="navbar" role="navigation" aria-label="Primary">
-        <div class="container">
-          <div class="navbar-brand">
-            <a class="navbar-item has-text-weight-bold is-size-5" href="/">{{ siteTitle|default:"Application" }}</a>
-            <button id="wa-nav-toggle"
-                    class="navbar-burger"
-                    type="button"
-                    aria-label="Menu"
-                    aria-expanded="false"
-                    aria-controls="wa-nav-menu">
-              <span aria-hidden="true"></span>
-              <span aria-hidden="true"></span>
-              <span aria-hidden="true"></span>
-            </button>
-          </div>
-          <div id="wa-nav-menu" class="navbar-menu">
-            {% include "@core/fragments/nav.p2" %}
-          </div>
+        <div class="navbar-brand">
+          <a class="navbar-item has-text-weight-bold is-size-5" href="/">{{ siteTitle|default:"Application" }}</a>
+          <button id="wa-nav-toggle"
+                  class="navbar-burger"
+                  type="button"
+                  aria-label="Menu"
+                  aria-expanded="false"
+                  aria-controls="wa-nav-menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="wa-nav-menu" class="navbar-menu">
+          {% include "@core/fragments/nav.p2" %}
         </div>
       </nav>
     </header>
