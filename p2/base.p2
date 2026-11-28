@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ siteTitle|default:"Application" }}{% endblock %}</title>
+    {% if favicon %}<link rel="icon" href="{{ favicon }}">{% endif %}
     <link rel="stylesheet" href="/static/core/css/bulma.min.css">
     <link rel="stylesheet" href="/static/core/css/theme.css">
     <script src="/static/core/js/theme.js"></script>

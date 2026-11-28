@@ -15,6 +15,7 @@ import (
 	"github.com/the-maldridge/webapp"
 	"github.com/the-maldridge/webapp-bulma"
 	"github.com/the-maldridge/webapp/themetest"
+	"github.com/the-maldridge/webapp/tmpl"
 )
 
 // bundlePath is the vendored stylesheet this theme's base layout links, below
@@ -495,5 +496,36 @@ func TestThemeToggleIsWired(t *testing.T) {
 	}
 	if !strings.Contains(string(nav), `id="wa-theme-toggle"`) {
 		t.Error("fragments/nav.p2 does not render the switch whose id theme.js looks for, so the toggle is absent")
+	}
+}
+
+// TestFaviconIsOptional renders the base layout with and without the
+// application's favicon. The theme cannot know an application's icon, so the
+// link appears only when the application supplies the URL (App.Share), and
+// an application that supplies none gets no link rather than a 404 per page.
+func TestFaviconIsOptional(t *testing.T) {
+	reg := tmpl.New()
+	if err := reg.Mount("core", bulma.FS()); err != nil {
+		t.Fatalf("Mount: %v", err)
+	}
+	r, err := tmpl.NewRenderer(reg)
+	if err != nil {
+		t.Fatalf("NewRenderer: %v", err)
+	}
+	render := func(data map[string]any) string {
+		t.Helper()
+		var b strings.Builder
+		if err := r.Render(t.Context(), &b, "@core/base.p2", data); err != nil {
+			t.Fatalf("Render: %v", err)
+		}
+		return b.String()
+	}
+
+	if out := render(map[string]any{}); strings.Contains(out, `rel="icon"`) {
+		t.Error("base.p2 links an icon although the application supplied none")
+	}
+	out := render(map[string]any{"favicon": `/static/app/icon.svg?v="1"`})
+	if !strings.Contains(out, `<link rel="icon" href="/static/app/icon.svg?v=&quot;1&quot;">`) {
+		t.Errorf("base.p2 does not link the supplied icon, escaped:\n%s", out)
 	}
 }

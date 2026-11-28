@@ -131,6 +131,10 @@ These come from the framework, not from anything in this repo — match the name
 do not invent permission logic:
 
 - Layout: `siteTitle`, `buildVersion`.
+- Optional, from the **application** rather than the framework: `favicon`, the
+  site icon's URL, supplied with `app.Share("favicon", …)`. `base.p2` links it
+  only when set (`TestFaviconIsOptional`); the theme ships no icon of its own,
+  since it cannot know the application's.
 - Nav (`fragments/nav.p2`): `navElements` (each item has `.Label .Href .Base .Icon
   .Children`), `pageBase` (active item = one whose `.Base` matches it), `isAuthenticated`,
   `user.Identity`, `signInURL`, `signOutURL`. **Items arrive pre-filtered by the

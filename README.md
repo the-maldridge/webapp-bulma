@@ -27,6 +27,20 @@ The theme owns the markup of every page the framework renders: the base layout,
 the login page, the error pages. Application templates that extend
 `@core/base.p2` are untouched by the switch, which is the point.
 
+### A site icon
+
+The theme cannot know an application's icon, so it links one only when the
+application supplies its URL as `favicon`, through any render-wide value
+provider:
+
+```go
+app.Share("favicon", func(context.Context) (any, error) {
+	return app.ModuleAsset("myapp", "icon.svg"), nil
+})
+```
+
+With no `favicon`, no icon is linked.
+
 ## What is in here
 
 | Path | The thing it is |
