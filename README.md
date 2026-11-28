@@ -41,6 +41,13 @@ app.Share("favicon", func(context.Context) (any, error) {
 
 With no `favicon`, no icon is linked.
 
+### Flash messages
+
+A notice set with `app.Flash(w, auth.FlashSuccess, "Saved.")` before a
+redirect appears once, above the next page's content, as a Bulma
+`notification` (`is-info`, `is-success`, `is-warning`, or `is-danger` for
+`auth.FlashError`).
+
 ## What is in here
 
 | Path | The thing it is |

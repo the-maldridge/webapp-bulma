@@ -131,6 +131,9 @@ These come from the framework, not from anything in this repo — match the name
 do not invent permission logic:
 
 - Layout: `siteTitle`, `buildVersion`.
+- `flash` (`.Kind`, `.Message`), present on the one render after `app.Flash`.
+  `base.p2` shows it above the content as a light Bulma `notification`,
+  `error` mapped to `is-danger` (`TestFlashRendersAsANotification`).
 - Optional, from the **application** rather than the framework: `favicon`, the
   site icon's URL, supplied with `app.Share("favicon", …)`. `base.p2` links it
   only when set (`TestFaviconIsOptional`); the theme ships no icon of its own,

@@ -529,3 +529,35 @@ func TestFaviconIsOptional(t *testing.T) {
 		t.Errorf("base.p2 does not link the supplied icon, escaped:\n%s", out)
 	}
 }
+
+func TestFlashRendersAsANotification(t *testing.T) {
+	reg := tmpl.New()
+	if err := reg.Mount("core", bulma.FS()); err != nil {
+		t.Fatalf("Mount: %v", err)
+	}
+	r, err := tmpl.NewRenderer(reg)
+	if err != nil {
+		t.Fatalf("NewRenderer: %v", err)
+	}
+	render := func(data map[string]any) string {
+		t.Helper()
+		var b strings.Builder
+		if err := r.Render(t.Context(), &b, "@core/base.p2", data); err != nil {
+			t.Fatalf("Render: %v", err)
+		}
+		return b.String()
+	}
+
+	if out := render(map[string]any{}); strings.Contains(out, "notification") {
+		t.Error("base.p2 renders a notification with no flash")
+	}
+	for kind, class := range map[string]string{
+		"info": "is-info", "success": "is-success", "warning": "is-warning", "error": "is-danger",
+	} {
+		out := render(map[string]any{"flash": map[string]any{"Kind": kind, "Message": "Saved <b>it</b>"}})
+		want := `<div class="notification is-light ` + class + `" role="status">Saved &lt;b&gt;it&lt;/b&gt;</div>`
+		if !strings.Contains(out, want) {
+			t.Errorf("%s flash: no %q in\n%s", kind, want, out)
+		}
+	}
+}

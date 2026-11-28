@@ -36,6 +36,7 @@
 
     <main class="section" id="main">
       <div class="container">
+        {% if flash %}<div class="notification is-light {% if flash.Kind == "error" %}is-danger{% elif flash.Kind == "warning" %}is-warning{% elif flash.Kind == "success" %}is-success{% else %}is-info{% endif %}" role="status">{{ flash.Message }}</div>{% endif %}
         {% block content %}{% endblock %}
       </div>
     </main>
