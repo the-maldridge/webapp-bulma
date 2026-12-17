@@ -59,7 +59,7 @@
     </table>
     </div>
     {% else %}
-    <p class="help block">None.</p>
+    <p class="help block">No database groups or other grants.</p>
     {% endif %}
     <form class="adm-inline-form" method="POST" action="/ui/admin/membership/add">
       {{ csrfInput }}
