@@ -27,9 +27,10 @@ var Required = webapp.RequiredTemplates()
 // environment variable, because nobody checked that it was deployed with one.
 func init() {
 	webapp.RegisterTheme(webapp.ThemeInfo{
-		Name:     "bulma",
-		FS:       FS,
-		Static:   Static,
-		Required: Required,
+		Name:      "bulma",
+		FS:        FS,
+		Static:    Static,
+		Required:  Required,
+		Overrides: Overrides,
 	})
 }

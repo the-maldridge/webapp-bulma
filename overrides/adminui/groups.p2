@@ -1,0 +1,39 @@
+{% extends "@core/base.p2" %}
+
+{% block title %}Groups{% endblock %}
+
+{% block content %}
+<div class="adm">
+  <h1 class="title is-4">Access control</h1>
+
+  {% if groups %}
+  <div class="table-container">
+  <table class="table is-fullwidth is-hoverable adm-table">
+    <thead><tr><th>Group</th></tr></thead>
+    <tbody>
+      {% for name in groups %}
+      <tr><td><a class="adm-mono" href="/ui/admin/group?name={{ name|urlencode }}">{{ name }}</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="help block">No groups yet.</p>
+  {% endif %}
+
+  <section class="adm-section">
+    <h2 class="title is-5">New group</h2>
+    <p class="help block">A group is kept once it has a permission or a member. Use the name your file or directory backend reports.</p>
+    <form class="adm-inline-form" method="GET" action="/ui/admin/group">
+      <div class="field">
+        <label class="label" for="new-group">Name</label>
+        <div class="control">
+          <input class="input" type="text" id="new-group" name="name" required
+               autocapitalize="characters" spellcheck="false">
+        </div>
+      </div>
+      <div class="field"><button class="button is-primary" type="submit">Open</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

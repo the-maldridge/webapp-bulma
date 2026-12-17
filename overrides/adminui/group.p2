@@ -1,0 +1,76 @@
+{% extends "@core/base.p2" %}
+
+{% block title %}{{ group }}{% endblock %}
+
+{% block content %}
+<div class="adm">
+  <h1 class="title is-4">Access control</h1>
+
+  <h2 class="title is-5">{{ group }}</h2>
+  <p class="help block">Everyone in this group holds the ticked permissions.</p>
+
+  <form method="POST" action="/ui/admin/group/permissions">
+    {{ csrfInput }}
+    <input type="hidden" name="group" value="{{ group }}">
+    {% include "@adminui/cards.p2" %}
+    <button class="button is-primary" type="submit">Save permissions</button>
+  </form>
+
+  <section class="adm-section">
+    <h2 class="title is-5">Other permissions</h2>
+    <p class="help block">Permissions no loaded module declares.</p>
+    {% if others %}
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable adm-table">
+      <tbody>
+      {% for perm in others %}
+      <tr>
+        <td>
+        <span class="adm-mono">{{ perm }}</span></td>
+        <td class="adm-row-action">
+        <form method="POST" action="/ui/admin/implication/remove">
+          {{ csrfInput }}
+          <input type="hidden" name="group" value="{{ group }}">
+          <input type="hidden" name="perm" value="{{ perm }}">
+          <button class="button is-small is-danger is-outlined" type="submit">Remove</button>
+        </form></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% endif %}
+    <form class="adm-inline-form" method="POST" action="/ui/admin/implication/add">
+      {{ csrfInput }}
+      <input type="hidden" name="group" value="{{ group }}">
+      <div class="field">
+        <label class="label" for="imp-perm">Permission</label>
+        <div class="control">
+          <input class="input" type="text" id="imp-perm" name="perm" required
+               autocapitalize="characters" spellcheck="false" placeholder="MODULE:GRANT">
+        </div>
+      </div>
+      <div class="field"><button class="button" type="submit">Add</button></div>
+    </form>
+  </section>
+
+  <section class="adm-section">
+    <h2 class="title is-5">Members</h2>
+    {% if members %}
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable adm-table">
+      <tbody>
+      {% for name in members %}
+      <tr>
+        <td><a href="/ui/admin/user?identity={{ name|urlencode }}">{{ name }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="help block">No members recorded in the database.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

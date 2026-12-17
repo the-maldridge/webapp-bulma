@@ -1,0 +1,24 @@
+{% extends "@core/base.p2" %}
+
+{% block title %}Confirm{% endblock %}
+
+{% block content %}
+<div class="adm">
+  <h1 class="title is-4">Access control</h1>
+
+  <h2 class="title is-5">{{ heading }}</h2>
+  <ul>
+    {% for line in changes %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+
+  <form method="POST" action="{{ action }}">
+    {{ csrfInput }}
+    {% for field in fields %}<input type="hidden" name="{{ field.Name }}" value="{{ field.Value }}">{% endfor %}
+    <input type="hidden" name="confirm" value="yes">
+    <p class="adm-actions">
+      <button class="button is-danger" type="submit">Confirm</button>
+      <a class="button" href="{{ back }}">Cancel</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

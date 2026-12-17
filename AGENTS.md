@@ -57,6 +57,7 @@ the framework from the sibling `../webapp` checkout. Consequences an agent hits 
 | Path | The thing it is |
 | --- | --- |
 | `p2/` | The theme's templates. `FS()` mounts this directory as `@core/…`. |
+| `overrides/<module>/` | Bulma copies of module pages, such as `adminui`. A test compares them with the originals. |
 | `static/css/bulma.min.css` | Vendored Bulma bundle, committed, **locked** — do not hand-edit. |
 | `static/css/LICENSE` | Bulma's MIT licence, committed, **locked** — travels with the binary. |
 | `static/css/theme.css` | The theme's **own** stylesheet (sticky footer, login centering, burger contrast, the light/dark `.switch`). Hand-edit by design. |

@@ -1,0 +1,54 @@
+{% extends "@core/base.p2" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+<div class="adm">
+  <h1 class="title is-4">Access control</h1>
+
+  <form class="adm-lookup" method="GET" action="/ui/admin/user">
+    <label class="label" for="identity">Open an identity</label>
+    <div class="adm-lookup-row">
+      <div class="control">
+        <input class="input" type="text" id="identity" name="identity" required
+             autocapitalize="none" spellcheck="false">
+      </div>
+      <button class="button" type="submit">Open</button>
+    </div>
+  </form>
+
+  {% if accounts %}
+  <div class="table-container">
+  <table class="table is-fullwidth is-hoverable adm-table">
+    <thead><tr><th>Identity</th><th>Type</th></tr></thead>
+    <tbody>
+      {% for acct in accounts %}
+      <tr{% if acct.Disabled %} class="adm-row--inactive"{% endif %}>
+        <td><a href="/ui/admin/user?identity={{ acct.Identity|urlencode }}">{{ acct.Identity }}</a></td>
+        <td>{% if acct.Principal %}Principal{% else %}Password{% endif %}{% if acct.Disabled %} <span class="tag">disabled</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="help block">No accounts yet.</p>
+  {% endif %}
+
+  <section class="adm-section">
+    <h2 class="title is-5">New principal</h2>
+    <p class="help block">An account with no password, for machines and automation.</p>
+    <form class="adm-inline-form" method="POST" action="/ui/admin/principal">
+      {{ csrfInput }}
+      <div class="field">
+        <label class="label" for="new-principal">Identity</label>
+        <div class="control">
+          <input class="input" type="text" id="new-principal" name="identity" required
+               autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
+      <div class="field"><button class="button is-primary" type="submit">Create principal</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

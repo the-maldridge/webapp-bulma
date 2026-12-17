@@ -1,0 +1,143 @@
+{% extends "@core/base.p2" %}
+
+{% block title %}{{ identity }}{% endblock %}
+
+{% block content %}
+<div class="adm">
+  <h1 class="title is-4">Access control</h1>
+
+  <h2 class="title is-5">{{ identity }}</h2>
+
+  {% if unreadable %}
+  <div class="notification is-warning is-light">Could not read groups from {{ unreadable }}. This identity may hold more than is shown.</div>
+  {% endif %}
+
+  <form method="POST" action="/ui/admin/user/permissions">
+    {{ csrfInput }}
+    <input type="hidden" name="identity" value="{{ identity }}">
+    {% include "@adminui/cards.p2" %}
+    <button class="button is-primary" type="submit">Save permissions</button>
+  </form>
+
+  <section class="adm-section">
+    <h2 class="title is-5">Groups and other grants</h2>
+    {% if backend %}
+    <p class="help block">Locked groups come from a backend and are changed there. They apply when this identity signs in through that backend, not to its tokens.</p>
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable adm-table">
+      <tbody>
+      {% for g in backend %}
+      <tr>
+        <td>
+        <a class="adm-mono" href="/ui/admin/group?name={{ g.Name|urlencode }}">{{ g.Name }}</a></td>
+        <td class="adm-row-action">
+        <span class="tag">{{ g.Mechanism }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% endif %}
+    {% if others %}
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable adm-table">
+      <tbody>
+      {% for name in others %}
+      <tr>
+        <td>
+        {% if ":" in name %}<span class="adm-mono">{{ name }}</span>{% else %}<a class="adm-mono" href="/ui/admin/group?name={{ name|urlencode }}">{{ name }}</a>{% endif %}</td>
+        <td class="adm-row-action">
+        <form method="POST" action="/ui/admin/membership/remove">
+          {{ csrfInput }}
+          <input type="hidden" name="identity" value="{{ identity }}">
+          <input type="hidden" name="group" value="{{ name }}">
+          <button class="button is-small is-danger is-outlined" type="submit">Revoke</button>
+        </form></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="help block">None.</p>
+    {% endif %}
+    <form class="adm-inline-form" method="POST" action="/ui/admin/membership/add">
+      {{ csrfInput }}
+      <input type="hidden" name="identity" value="{{ identity }}">
+      <div class="field">
+        <label class="label" for="grant-group">Group</label>
+        <div class="control">
+          <input class="input" type="text" id="grant-group" name="group" required
+               autocapitalize="characters" spellcheck="false">
+        </div>
+      </div>
+      <div class="field"><button class="button" type="submit">Add to group</button></div>
+    </form>
+  </section>
+
+  <section class="adm-section">
+    <h2 class="title is-5">Tokens</h2>
+    {% if tokens %}
+    <div class="table-container">
+    <table class="table is-fullwidth is-hoverable adm-table">
+      <thead>
+        <tr><th>Name</th><th>Prefix</th><th>Created</th><th>Last used</th><th>Expires</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for tok in tokens %}
+        <tr{% if tok.Disabled or tok.Expired %} class="adm-row--inactive"{% endif %}>
+          <td>{{ tok.Name|default:"(unnamed)" }}</td>
+          <td class="adm-mono">{{ tok.Prefix }}</td>
+          <td>{{ tok.CreatedAt }}</td>
+          <td>{{ tok.LastUsed|default:"never" }}</td>
+          <td>{{ tok.Expires }}{% if tok.Expired %} <span class="tag">expired</span>{% endif %}{% if tok.Disabled %} <span class="tag">revoked</span>{% endif %}</td>
+          <td>
+            {% if not tok.Disabled %}
+            <form method="POST" action="/ui/admin/token/revoke">
+              {{ csrfInput }}
+              <input type="hidden" name="identity" value="{{ identity }}">
+              <input type="hidden" name="id" value="{{ tok.ID }}">
+              <input type="hidden" name="label" value="{{ tok.Name|default:"(unnamed)" }} ({{ tok.Prefix }})">
+              <button class="button is-small is-danger is-outlined" type="submit">Revoke</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="help block">No tokens.</p>
+    {% endif %}
+
+    {% if hasAccount %}
+    <form class="adm-inline-form" method="POST" action="/ui/admin/token">
+      {{ csrfInput }}
+      <input type="hidden" name="identity" value="{{ identity }}">
+      <div class="field">
+        <label class="label" for="token-name">Name</label>
+        <div class="control">
+          <input class="input" type="text" id="token-name" name="name" spellcheck="false">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="token-days">Expires in</label>
+        <div class="control">
+          <div class="select">
+            <select id="token-days" name="expires_days">
+          {% for days in expiresOption %}
+          <option value="{{ days }}"{% if days == 30 %} selected{% endif %}>{% if days == 1 %}1 day{% elif days %}{{ days }} days{% else %}never{% endif %}</option>
+          {% endfor %}
+        </select>
+          </div>
+        </div>
+      </div>
+      <div class="field"><button class="button" type="submit">Issue token</button></div>
+    </form>
+    {% else %}
+    <p class="help block">There is no local account by this name. Create a principal on the Users page to issue tokens.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

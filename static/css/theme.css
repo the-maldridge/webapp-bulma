@@ -167,3 +167,96 @@ body.wa-login-page #main > .container {
     min-height: 0;
   }
 }
+
+/* The access control pages in overrides/adminui: how they are arranged. Bulma
+   supplies every component on them. */
+
+.adm { max-width: 62rem; }
+
+.adm section { margin-top: 2rem; }
+
+.adm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.adm .adm-cards > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.adm-cards fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.adm .adm-check {
+  display: block;
+  margin: 0;
+  padding: 0.2rem 0;
+}
+
+.adm-via {
+  display: block;
+  margin-left: 1.5rem;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.adm-lookup-row,
+.adm-inline-form,
+.adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.adm .adm-lookup-row > *,
+.adm .adm-inline-form > * { margin: 0; }
+
+/* Some frameworks stretch every submit button; these sit beside their input. */
+.adm .adm-lookup-row > button,
+.adm .adm-inline-form button,
+.adm .adm-actions button { width: auto; margin: 0; }
+
+.adm .adm-actions { margin-top: 1rem; }
+
+.adm-lookup { margin-bottom: 1.5rem; }
+
+.adm .adm-table { width: 100%; }
+
+.adm-row-action {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.adm-row--inactive { opacity: 0.55; }
+
+.adm-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+  word-break: break-all;
+}
+
+.adm-token {
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+  user-select: all;
+}
+
+.adm-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.adm-details dd { margin: 0; }
