@@ -12,6 +12,9 @@
   {% for name in truncated %}
   <p class="notification is-warning is-light">{{ name }} holds more groups than are shown.</p>
   {% endfor %}
+  {% if unlisted %}
+  <p class="help block">Not every group is shown: {{ unlisted }} cannot list its groups.</p>
+  {% endif %}
 
   {% if rows %}
   <div class="table-container">

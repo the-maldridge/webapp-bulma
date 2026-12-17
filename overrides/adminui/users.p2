@@ -17,22 +17,32 @@
     </div>
   </form>
 
+  {% for name in unread %}
+  <p class="notification is-warning is-light">Could not read users from {{ name }}.</p>
+  {% endfor %}
+  {% for name in truncated %}
+  <p class="notification is-warning is-light">{{ name }} holds more users than are shown.</p>
+  {% endfor %}
+  {% if unlisted %}
+  <p class="help block">Not every user is shown: {{ unlisted }} cannot list its users.</p>
+  {% endif %}
+
   {% if accounts %}
   <div class="table-container">
   <table class="table is-fullwidth is-hoverable adm-table">
-    <thead><tr><th>Identity</th><th>Type</th></tr></thead>
+    <thead><tr><th>Identity</th><th>Signs in with</th></tr></thead>
     <tbody>
       {% for acct in accounts %}
       <tr{% if acct.Disabled %} class="adm-row--inactive"{% endif %}>
         <td><a href="/ui/admin/user?identity={{ acct.Identity|urlencode }}">{{ acct.Identity }}</a></td>
-        <td>{% if acct.Principal %}Principal{% else %}Password{% endif %}{% if acct.Disabled %} <span class="tag">disabled</span>{% endif %}</td>
+        <td>{% if acct.Principal %}Tokens only{% else %}{{ acct.Sources|join:", " }}{% endif %}{% if acct.Disabled %} <span class="tag">database account disabled</span>{% endif %}</td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
   </div>
   {% else %}
-  <p class="help block">No accounts yet.</p>
+  <p class="help block">No users yet.</p>
   {% endif %}
 
   <section class="adm-section">
