@@ -56,6 +56,60 @@ body.wa-login-page #main > .container {
   color: var(--bulma-navbar-item-color);
 }
 
+/* Plain HTML in a page's content.
+
+   Bulma's reset strips headings, fields and buttons of their looks and expects
+   a class to give them back, so a page written without classes comes out as a
+   column of unmarked text in which the button cannot be told from a sentence.
+   These rules give classless elements a readable default. Every selector
+   requires the element to have no class and to sit outside .content, so
+   anything Bulma or a page styles deliberately is left alone. */
+:where(#main) :is(h1, h2, h3, h4):not([class], .content *) {
+  color: var(--bulma-text-strong);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+:where(#main) h1:not([class], .content *) { font-size: var(--bulma-size-3); }
+:where(#main) h2:not([class], .content *) { font-size: var(--bulma-size-4); margin-top: 1.5rem; }
+:where(#main) h3:not([class], .content *) { font-size: var(--bulma-size-5); margin-top: 1.25rem; }
+:where(#main) h4:not([class], .content *) { font-size: var(--bulma-size-6); margin-top: 1rem; }
+
+:where(#main) :is(p, table, form):not([class], .content *) {
+  margin-bottom: var(--bulma-block-spacing);
+}
+
+:where(#main) :is(input, select, textarea):not([class], [type="checkbox"], [type="radio"], [type="hidden"]) {
+  font: inherit;
+  color: var(--bulma-text-strong);
+  background-color: var(--bulma-scheme-main);
+  border: 1px solid var(--bulma-border);
+  border-radius: var(--bulma-radius);
+  padding: 0.4em 0.75em;
+  max-width: 100%;
+}
+
+:where(#main) button:not([class]) {
+  font: inherit;
+  cursor: pointer;
+  color: var(--bulma-text-strong);
+  background-color: var(--bulma-scheme-main);
+  border: 1px solid var(--bulma-border);
+  border-radius: var(--bulma-radius);
+  padding: 0.5em 1em;
+}
+
+:where(#main) button:not([class]):hover {
+  border-color: var(--bulma-link);
+}
+
+:where(#main) :is(th, td):not([class], .content *) {
+  text-align: left;
+  padding: 0.5em 0.75em;
+  border-bottom: 1px solid var(--bulma-border);
+}
+
 /* The build footer. Bulma's footer padding is sized for a footer carrying
    actual content; this one carries a single muted line of version text, so
    it takes the band its content can fill instead of a head of whitespace

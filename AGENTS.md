@@ -147,6 +147,9 @@ do not invent permission logic:
   authorization layer** — a template that re-implements "can I see this" is a second,
   disagreeable answer to the same question.
 - `csrfInput` is rendered **raw** (`{{ csrfInput }}`), already an HTML input.
+- Login, optional: `loginTitle` (framework; `Kind` is text, image or none),
+  `usernameLabel`, `signInProviders` and `signInLinks` (application; each
+  `.Label .Href`). `themetest` fails a theme that drops the last three.
 - Login: `loginError` (one indistinguishable message for every failure — enumeration
   defense), `action`, `username` (echoed back), `next`. Password is never repopulated.
 - Errors: `status`, `statusText`, `requestId`, `errorDetail` (rendered only when the

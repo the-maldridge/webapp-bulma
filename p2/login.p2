@@ -36,7 +36,13 @@
 <div class="columns is-centered">
   <div class="column is-half-tablet is-one-third-desktop">
     <div class="box">
-      <h1 class="title is-4">Sign in</h1>
+      {% if loginTitle.Kind == "image" %}
+      <h1 class="has-text-centered mb-4"><img src="{{ loginTitle.Src }}" alt="{{ loginTitle.Alt }}"{% if loginTitle.Width %} width="{{ loginTitle.Width }}" height="{{ loginTitle.Height }}"{% endif %}></h1>
+      {% elif loginTitle.Kind == "none" %}
+      <h1 class="is-sr-only">Sign in</h1>
+      {% else %}
+      <h1 class="title is-4">{{ loginTitle.Text|default:"Sign in" }}</h1>
+      {% endif %}
 
       {% if loginError %}
       <div class="notification is-danger is-light" role="alert">{{ loginError }}</div>
@@ -46,7 +52,7 @@
         {{ csrfInput }}
 
         <div class="field">
-          <label class="label" for="wa-username">Username</label>
+          <label class="label" for="wa-username">{{ usernameLabel|default:"Username" }}</label>
           <div class="control">
             <input
               class="input"
@@ -82,6 +88,19 @@
           </div>
         </div>
       </form>
+
+      {% if signInProviders %}
+      <hr>
+      <div class="buttons">
+        {% for p in signInProviders %}<a class="button is-fullwidth" href="{{ p.Href }}">{{ p.Label }}</a>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if signInLinks %}
+      <ul class="has-text-centered mt-4">
+        {% for l in signInLinks %}<li><a href="{{ l.Href }}">{{ l.Label }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
     </div>
   </div>
 </div>
