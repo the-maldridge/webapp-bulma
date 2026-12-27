@@ -1,12 +1,13 @@
 {% extends "@core/base.p2" %}
 
-{% block title %}{{ identity }}{% endblock %}
+{% block title %}{{ subjectName|default:identity }}{% endblock %}
 
 {% block content %}
 <div class="adm">
   <h1 class="title is-4">Access control</h1>
 
-  <h2 class="title is-5">{{ identity }}</h2>
+  <h2 class="title is-5">{{ subjectName|default:identity }}</h2>
+  {% if subjectName %}<p class="subtitle is-6 is-family-monospace">{{ identity }}</p>{% endif %}
 
   {% if unreadable %}
   <div class="notification is-warning is-light">Could not read groups from {{ unreadable }}. This identity may hold more than is shown.</div>

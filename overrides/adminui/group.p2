@@ -60,10 +60,17 @@
     <div class="table-container">
     <table class="table is-fullwidth is-hoverable adm-table">
       <tbody>
+      {% for member in memberList %}
+      <tr>
+        <td><a href="/ui/admin/user?identity={{ member.Identity|urlencode }}">{{ member.Name|default:member.Identity }}</a>{% if member.Name %} <span class="is-family-monospace is-size-7 has-text-grey">{{ member.Identity }}</span>{% endif %}</td>
+      </tr>
+      {% empty %}
+      {# webapp before memberList #}
       {% for name in members %}
       <tr>
         <td><a href="/ui/admin/user?identity={{ name|urlencode }}">{{ name }}</a></td>
       </tr>
+      {% endfor %}
       {% endfor %}
     </tbody>
     </table>

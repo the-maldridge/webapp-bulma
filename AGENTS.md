@@ -141,7 +141,9 @@ do not invent permission logic:
   since it cannot know the application's.
 - Nav (`fragments/nav.p2`): `navElements` (each item has `.Label .Href .Base .Icon
   .Children`), `pageBase` (active item = one whose `.Base` matches it), `isAuthenticated`,
-  `user.Identity`, `signInURL`, `signOutURL`. **Items arrive pre-filtered by the
+  `user.Identity`, `displayName`, `signInURL`, `signOutURL`. Print
+  `displayName|default:user.Identity`, never `user.Identity` alone: a single sign-on identity
+  is opaque. **Items arrive pre-filtered by the
   authorization layer** — a template that re-implements "can I see this" is a second,
   disagreeable answer to the same question.
 - `csrfInput` is rendered **raw** (`{{ csrfInput }}`), already an HTML input.

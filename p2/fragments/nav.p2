@@ -77,7 +77,7 @@
   <div class="navbar-item">
     <form method="post" action="{{ signOutURL|default:'/logout' }}">
       {{ csrfInput }}
-      <button type="submit" class="button is-small">Sign out {{ user.Identity }}</button>
+      <button type="submit" class="button is-small">Sign out {{ displayName|default:user.Identity }}</button>
     </form>
   </div>
   {% else %}
