@@ -2,7 +2,7 @@ module github.com/the-maldridge/webapp-bulma
 
 go 1.26.0
 
-require github.com/the-maldridge/webapp v0.0.5
+require github.com/the-maldridge/webapp v0.0.6
 
 require (
 	github.com/flosch/pongo2/v6 v6.1.0 // indirect
